@@ -8,10 +8,10 @@ const PrivateRoute = ({ children }) => {
   const location = useLocation();
   const localUser = localStorage.getItem("kajkori_user");
 
-  if (auth?.loading && !localUser) {
+  if (auth?.loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <LoadingSpinner label="Checking session..." />
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
+        <LoadingSpinner label="Restoring your session..." />
       </div>
     );
   }
@@ -20,7 +20,13 @@ const PrivateRoute = ({ children }) => {
     return children;
   }
 
-  return <Navigate to="/sign-in" state={{ from: location.pathname }} replace />;
+  return (
+    <Navigate
+      to="/login"
+      state={{ from: `${location.pathname}${location.search}` }}
+      replace
+    />
+  );
 };
 
 export default PrivateRoute;
