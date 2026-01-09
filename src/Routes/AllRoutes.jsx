@@ -16,10 +16,31 @@ const AllRoutes = () => {
         <Routes>
             <Route path='/' element={<HomeLayout />}>
                 <Route index element={<Home />} />
-                <Route path='/add-task' element={<AddTask />} />
                 <Route path='/browse-tasks' element={<BrowseTask />} />
-                <Route path='/tasks/:id' element={<TaskDetails />} />
-                <Route path='/my-tasks' element={<MyTask />} />
+                <Route
+                    path='/add-task'
+                    element={
+                        <PrivateRoute>
+                            <AddTask />
+                        </PrivateRoute>
+                    }
+                />
+                <Route
+                    path='/tasks/:id'
+                    element={
+                        <PrivateRoute>
+                            <TaskDetails />
+                        </PrivateRoute>
+                    }
+                />
+                <Route
+                    path='/my-tasks'
+                    element={
+                        <PrivateRoute>
+                            <MyTask />
+                        </PrivateRoute>
+                    }
+                />
                 <Route
                     path='/profile'
                     element={
@@ -28,9 +49,11 @@ const AllRoutes = () => {
                         </PrivateRoute>
                     }
                 />
+                <Route path='/login' element={<SignIn />} />
+                <Route path='/register' element={<SignIn />} />
+                <Route path='/sign-in' element={<SignIn />} />
+                <Route path='/sign-up' element={<SignIn />} />
             </Route>
-            <Route path='/sign-up' element={<SignIn />} />
-            <Route path='/sign-in' element={<SignIn />} />
             <Route path='*' element={<NotFound />} />
         </Routes>
     );
