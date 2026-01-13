@@ -32,9 +32,16 @@ const AuthProvider = ({ children }) => {
         return signInWithPopup(auth, googleProvider);
     };
 
-    const logOut = () => {
+    const logOut = async () => {
         setLoading(true);
-        return signOut(auth);
+        localStorage.removeItem("kajkori_user");
+        window.dispatchEvent(new Event("auth-change"));
+        try {
+            await signOut(auth);
+        } finally {
+            setUser(null);
+            setLoading(false);
+        }
     };
 
     const updateUserProfile = (name, photo) => {
@@ -47,6 +54,16 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, currentUser => {
             setUser(currentUser);
+            if (currentUser) {
+                const synced = {
+                    name: currentUser.displayName || currentUser.email?.split("@")[0] || "User",
+                    displayName: currentUser.displayName || currentUser.email?.split("@")[0] || "User",
+                    email: currentUser.email || "",
+                    photoURL: currentUser.photoURL || "",
+                };
+                localStorage.setItem("kajkori_user", JSON.stringify(synced));
+                window.dispatchEvent(new Event("auth-change"));
+            }
             setLoading(false);
         });
         return () => unsubscribe();
