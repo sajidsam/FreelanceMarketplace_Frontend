@@ -8,7 +8,8 @@ import TaskDetails from '../Pages/TaskDetails';
 import Profile from '../Pages/Profile';
 import PrivateRoute from '../Components/PrivateRoute';
 import HomeLayout from '../Layout/HomeLayout';
-import SignIn from '../Pages/SignIn';
+import Login from '../Pages/Login';
+import Register from '../Pages/Register';
 import NotFound from '../Pages/NotFound';
 
 const AllRoutes = () => {
@@ -49,10 +50,11 @@ const AllRoutes = () => {
                         </PrivateRoute>
                     }
                 />
-                <Route path='/login' element={<SignIn />} />
-                <Route path='/register' element={<SignIn />} />
-                <Route path='/sign-in' element={<SignIn />} />
-                <Route path='/sign-up' element={<SignIn />} />
+                <Route path='/login' element={<Login />} />
+                <Route path='/register' element={<Register />} />
+                <Route path='/signup' element={<Register />} />
+                <Route path='/sign-in' element={<Login />} />
+                <Route path='/sign-up' element={<Register />} />
             </Route>
             <Route path='*' element={<NotFound />} />
         </Routes>
