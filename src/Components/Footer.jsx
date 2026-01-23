@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Briefcase, Mail, Send, Github, Linkedin, Twitter, Facebook, ArrowUpRight } from "lucide-react";
+import { Briefcase, Mail, Send, Github, Linkedin, Twitter, Facebook, ArrowUpRight, Phone, MapPin, X, FileText } from "lucide-react";
+import { notifySuccess } from "../utils/notify";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -13,14 +15,13 @@ const Footer = () => {
       localStorage.setItem("kajkori_newsletter_email", cleaned);
       setSubscribed(true);
       setEmail("");
+      notifySuccess("Subscribed to KajKori updates!");
       setTimeout(() => setSubscribed(false), 5000);
     }
   };
 
   return (
     <footer className="bg-slate-900 border-t border-slate-800 text-slate-400">
-      
-      {/* Newsletter Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-900/40 via-emerald-800/20 to-slate-900 border border-emerald-500/20 p-8 md:p-12 mb-16">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -63,16 +64,11 @@ const Footer = () => {
               </p>
             </div>
           </div>
-          
-          {/* Decorative radial blur */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl -z-10 translate-x-20 -translate-y-20" />
         </div>
 
-        {/* Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-slate-800 pb-12">
-          
-          {/* Brand Info */}
-          <div className="col-span-2 md:col-span-1 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-slate-800 pb-12">
+          <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2">
               <div className="p-2 bg-emerald-950/60 rounded-xl border border-emerald-500/20">
                 <Briefcase className="w-5 h-5 text-emerald-500" />
@@ -82,11 +78,10 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
-              A premium and secure freelance ecosystem designed to connect outstanding global talent with visionary businesses.
+              A freelance task marketplace helping clients find skilled specialists and freelancers win rewarding projects based on skills, budget, and deadlines.
             </p>
           </div>
 
-          {/* Marketplace links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Marketplace
@@ -94,64 +89,71 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/browse-tasks" className="hover:text-emerald-400 transition flex items-center gap-1 group">
-                  Browse Jobs <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Browse Tasks <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
                 <Link to="/add-task" className="hover:text-emerald-400 transition flex items-center gap-1 group">
-                  Post a Project <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  Add Task <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
                 <Link to="/my-tasks" className="hover:text-emerald-400 transition flex items-center gap-1 group">
-                  Workspace <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  My Posted Tasks <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-200 mb-4">
-              Categories
+              Contact Details
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/browse-tasks?category=dev" className="hover:text-emerald-400 transition">Software & Dev</Link>
+              <li className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
+                <a href="mailto:support@kajkori.com" className="hover:text-emerald-400 transition">
+                  support@kajkori.com
+                </a>
               </li>
-              <li>
-                <Link to="/browse-tasks?category=design" className="hover:text-emerald-400 transition">UI/UX & Design</Link>
+              <li className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>+880 1700-000100</span>
               </li>
-              <li>
-                <Link to="/browse-tasks?category=marketing" className="hover:text-emerald-400 transition">Digital Marketing</Link>
+              <li className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Road 11, Banani, Dhaka 1213</span>
               </li>
             </ul>
           </div>
 
-          {/* Account links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-200 mb-4">
-              Account
+              Terms & Account
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/sign-in" className="hover:text-emerald-400 transition">Sign In</Link>
+                <button
+                  type="button"
+                  onClick={() => setShowTerms(true)}
+                  className="hover:text-emerald-400 transition flex items-center gap-1.5 cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" /> Terms & Conditions
+                </button>
               </li>
               <li>
-                <Link to="/sign-up" className="hover:text-emerald-400 transition">Create Account</Link>
+                <Link to="/login" className="hover:text-emerald-400 transition">Login</Link>
               </li>
               <li>
-                <Link to="/profile" className="hover:text-emerald-400 transition">Profile Settings</Link>
+                <Link to="/register" className="hover:text-emerald-400 transition">Signup</Link>
               </li>
             </ul>
           </div>
-
         </div>
 
-        {/* Footer Bottom */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8">
           <p className="text-xs text-slate-500">
-            &copy; {new Date().getFullYear()} KajKori Inc. Designed with premium aesthetics.
+            &copy; {new Date().getFullYear()} KajKori Freelance Task Marketplace. All rights reserved.
           </p>
 
           <div className="flex gap-4">
@@ -169,8 +171,43 @@ const Footer = () => {
             </a>
           </div>
         </div>
-
       </div>
+
+      {showTerms && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 max-w-lg w-full relative shadow-2xl text-slate-700 dark:text-slate-300">
+            <button
+              type="button"
+              onClick={() => setShowTerms(false)}
+              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 absolute top-4 right-4 text-slate-400 cursor-pointer"
+              aria-label="Close terms modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-3">
+              Terms & Conditions
+            </h3>
+            <div className="space-y-3 text-xs leading-relaxed">
+              <p>
+                1. Clients posting tasks on KajKori agree to provide clear deliverables, realistic budgets, and accurate deadlines.
+              </p>
+              <p>
+                2. Freelancers placing bids commit to delivering original work on schedule and communicating promptly within project milestones.
+              </p>
+              <p>
+                3. Account credentials and task postings must follow platform community standards. Disputes may be reviewed by marketplace support.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowTerms(false)}
+              className="mt-6 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer"
+            >
+              Understood
+            </button>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };
