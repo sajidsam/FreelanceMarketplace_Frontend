@@ -64,6 +64,63 @@ export async function fetchAllTasks() {
   return getLocalTasks();
 }
 
+export async function fetchFeaturedTasks() {
+  try {
+    if (import.meta.env.VITE_API_URL) {
+      const { data } = await api.get('/tasks/featured');
+      if (Array.isArray(data) && data.length > 0) {
+        return data.map(normalizeTask).slice(0, 6);
+      }
+    }
+  } catch {
+    // Fallback to localStorage sorted by nearest deadline
+  }
+
+  return [...getLocalTasks()]
+    .sort((a, b) => {
+      const da = a.deadline ? new Date(a.deadline).getTime() : Number.MAX_SAFE_INTEGER;
+      const db = b.deadline ? new Date(b.deadline).getTime() : Number.MAX_SAFE_INTEGER;
+      return da - db;
+    })
+    .slice(0, 6);
+}
+
+export async function fetchMyPostedTasks(email) {
+  if (!email) return [];
+  try {
+    if (import.meta.env.VITE_API_URL) {
+      const { data } = await api.get(`/tasks/my-posted/${encodeURIComponent(email)}`);
+      if (Array.isArray(data)) {
+        return data.map(normalizeTask);
+      }
+    }
+  } catch {
+    // Fallback to localStorage filtered by user email
+  }
+
+  const normalizedEmail = email.toLowerCase();
+  return getLocalTasks().filter((t) => {
+    const owner = (t.buyer_email || t.userEmail || '').toLowerCase();
+    return owner === normalizedEmail;
+  });
+}
+
+export async function deleteTaskById(taskId) {
+  const existing = getLocalTasks();
+  const updatedTasks = existing.filter((t) => String(t.id) !== String(taskId));
+  saveLocalTasks(updatedTasks);
+
+  try {
+    if (import.meta.env.VITE_API_URL && !String(taskId).startsWith('task_')) {
+      await api.delete(`/tasks/${taskId}`);
+    }
+  } catch {
+    // Local task already deleted
+  }
+
+  return updatedTasks;
+}
+
 export async function fetchTaskById(taskId) {
   const local = getLocalTasks().find((t) => String(t.id) === String(taskId));
   try {
