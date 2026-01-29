@@ -2,16 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Search, Sparkles, Code, Palette, Megaphone, BarChart, ShieldCheck, Zap, Star, Users, CheckCircle, ArrowRight, Clock, Briefcase, Quote } from 'lucide-react';
 import Carousel from '../Components/Carousel';
-import { fetchAllTasks, getLocalTasks } from '../services/taskService';
-
-const sortFeatured = (tasks) =>
-  [...tasks]
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-    .slice(0, 6);
+import LoadingSpinner from '../Components/LoadingSpinner';
+import { fetchFeaturedTasks } from '../services/taskService';
 
 const Home = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [featuredTasks, setFeaturedTasks] = useState(() => sortFeatured(getLocalTasks()));
+  const [featuredTasks, setFeaturedTasks] = useState([]);
+  const [isLoadingTasks, setIsLoadingTasks] = useState(true);
   const navigate = useNavigate();
 
   const handleSearchSubmit = (e) => {
@@ -23,12 +20,13 @@ const Home = () => {
     }
   };
 
-  // Sync featured tasks from API when configured
+  // Fetch 6 featured tasks ordered by nearest deadline
   useEffect(() => {
     let active = true;
-    fetchAllTasks().then((tasks) => {
+    fetchFeaturedTasks().then((tasks) => {
       if (active) {
-        setFeaturedTasks(sortFeatured(tasks));
+        setFeaturedTasks(tasks);
+        setIsLoadingTasks(false);
       }
     });
     return () => {
@@ -188,7 +186,9 @@ const Home = () => {
             </Link>
           </div>
 
-          {featuredTasks.length === 0 ? (
+          {isLoadingTasks ? (
+            <LoadingSpinner label="Loading featured tasks..." />
+          ) : featuredTasks.length === 0 ? (
             <div className="bg-slate-50 rounded-2xl border border-slate-200/60 p-12 text-center">
               <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <p className="text-slate-500">No tasks available yet</p>
@@ -226,9 +226,9 @@ const Home = () => {
                       <span className="font-bold text-emerald-600">{task.budget}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-500 font-semibold block uppercase">Duration</span>
+                      <span className="text-[10px] text-slate-500 font-semibold block uppercase">Deadline</span>
                       <span className="font-bold text-slate-700 flex items-center gap-1 mt-0.5">
-                        <Clock className="w-3 h-3" /> {task.duration}
+                        <Clock className="w-3 h-3" /> {task.deadline || task.duration}
                       </span>
                     </div>
                   </div>
@@ -257,7 +257,7 @@ const Home = () => {
                       to={`/tasks/${task.id}`}
                       className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all active:scale-95"
                     >
-                      View
+                      See Details
                     </Link>
                   </div>
                 </div>
