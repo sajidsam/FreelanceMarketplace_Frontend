@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Search, Sparkles, Code, Palette, Megaphone, BarChart, ShieldCheck, Zap, Star, Users, CheckCircle, ArrowRight, Clock, Briefcase, Quote } from 'lucide-react';
+import { Typewriter } from 'react-simple-typewriter';
 import Carousel from '../Components/Carousel';
 import LoadingSpinner from '../Components/LoadingSpinner';
 import { fetchFeaturedTasks } from '../services/taskService';
@@ -59,8 +60,19 @@ const Home = () => {
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.1] mb-6">
-            Find elite talent. Build your projects <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">effortlessly.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.1] mb-6">
+            Find elite talent. Build your{' '}
+            <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
+              <Typewriter
+                words={['projects effortlessly.', 'apps faster.', 'brand with pros.', 'ideas on budget.']}
+                loop={0}
+                cursor
+                cursorStyle="_"
+                typeSpeed={65}
+                deleteSpeed={40}
+                delaySpeed={1800}
+              />
+            </span>
           </h1>
 
           {/* Subheading */}
@@ -198,7 +210,7 @@ const Home = () => {
               {featuredTasks.map((task) => (
                 <div
                   key={task.id}
-                  className="bg-gradient-to-br from-white to-slate-50 rounded-2xl border border-slate-200/60 p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/50 flex flex-col"
+                  className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-800/80 rounded-2xl border border-slate-200/60 dark:border-slate-800 p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/50 flex flex-col"
                 >
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-semibold">
@@ -344,7 +356,7 @@ const Home = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
@@ -447,7 +459,7 @@ const Home = () => {
                 type: "Client"
               }
             ].map((testimonial, idx) => (
-              <div key={idx} className="bg-gradient-to-br from-slate-50 to-white rounded-2xl border border-slate-200/60 p-8 hover:shadow-lg transition-all duration-300 flex flex-col">
+              <div key={idx} className="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-800/80 rounded-2xl border border-slate-200/60 dark:border-slate-800 p-8 hover:shadow-lg transition-all duration-300 flex flex-col">
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
