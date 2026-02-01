@@ -175,8 +175,8 @@ const Carousel = () => {
                                             {task.category}
                                         </span>
                                         <div className="flex items-center gap-1 text-slate-500 text-sm">
-                                            <span className="text-slate-800 font-bold">{task.client}</span>
-                                            <span className="h-3 w-px bg-slate-200" />
+                                            <span className="text-slate-800 dark:text-slate-200 font-bold">{task.client}</span>
+                                            <span className="h-3 w-px bg-slate-200 dark:bg-slate-700" />
                                             <div className="flex items-center gap-0.5 text-amber-500">
                                                 <Star className="w-3.5 h-3.5 fill-amber-500" />
                                                 <span className="font-bold text-xs">{task.clientRating}</span>
@@ -184,19 +184,19 @@ const Carousel = () => {
                                         </div>
                                     </div>
 
-                                    <h3 className="text-xl md:text-2xl font-extrabold text-slate-950 tracking-tight leading-tight hover:text-emerald-600 transition-colors mb-4">
+                                    <h3 className="text-xl md:text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight hover:text-emerald-600 transition-colors mb-4">
                                         {task.title}
                                     </h3>
 
                                     {/* Financial details row */}
-                                    <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white border border-slate-200/60 mb-6">
+                                    <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 mb-6">
                                         <div>
                                             <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Estimated Budget</span>
                                             <p className="text-lg font-extrabold text-emerald-600 mt-0.5">{task.budget}</p>
                                         </div>
                                         <div>
                                             <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Project Timeline</span>
-                                            <p className="text-lg font-extrabold text-slate-800 mt-0.5 flex items-center gap-1">
+                                            <p className="text-lg font-extrabold text-slate-800 dark:text-slate-100 mt-0.5 flex items-center gap-1">
                                                 <Calendar className="w-4 h-4 text-slate-500" /> {task.duration}
                                             </p>
                                         </div>
@@ -220,7 +220,7 @@ const Carousel = () => {
                                         to="/browse-tasks"
                                         className="flex-grow py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-1.5 active:scale-95"
                                     >
-                                        View Details
+                                        See Details
                                     </Link>
                                     <Link
                                         to="/browse-tasks"
