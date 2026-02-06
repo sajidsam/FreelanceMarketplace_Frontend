@@ -5,6 +5,7 @@ import { Typewriter } from 'react-simple-typewriter';
 import Carousel from '../Components/Carousel';
 import LoadingSpinner from '../Components/LoadingSpinner';
 import { fetchFeaturedTasks } from '../services/taskService';
+import { formatCategoryLabel } from '../data/defaultTasks';
 
 const Home = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -214,9 +215,7 @@ const Home = () => {
                 >
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-semibold">
-                      {task.category === 'dev' ? 'Software & Dev' :
-                       task.category === 'design' ? 'UI/UX & Design' :
-                       task.category === 'marketing' ? 'Digital Marketing' : 'Data & Analytics'}
+                      {formatCategoryLabel(task.category)}
                     </span>
                     <div className="flex items-center gap-0.5 text-amber-500">
                       <Star className="w-4 h-4 fill-amber-500" />

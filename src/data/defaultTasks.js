@@ -99,8 +99,30 @@ export const DEFAULT_TASKS = [
 
 export const CATEGORY_LABELS = {
   all: 'All Fields',
-  dev: 'Software & Dev',
-  design: 'UI/UX & Design',
-  marketing: 'Digital Marketing',
+  dev: 'Web Development',
+  design: 'Design',
+  marketing: 'Marketing',
+  writing: 'Writing',
   data: 'Data & Analytics',
 };
+
+export const TASK_CATEGORIES = [
+  'Web Development',
+  'Design',
+  'Writing',
+  'Marketing',
+  'Data & Analytics',
+  'Mobile Development',
+];
+
+export function formatCategoryLabel(category) {
+  if (!category) return 'General';
+  return CATEGORY_LABELS[category] || category;
+}
+
+export function matchesCategoryFilter(taskCategory, selectedKey) {
+  if (!selectedKey || selectedKey === 'all') return true;
+  if (taskCategory === selectedKey) return true;
+  const label = CATEGORY_LABELS[selectedKey];
+  return label ? String(taskCategory).toLowerCase() === label.toLowerCase() : false;
+}
