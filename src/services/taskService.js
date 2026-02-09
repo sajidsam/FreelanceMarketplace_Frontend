@@ -3,6 +3,7 @@ import { DEFAULT_TASKS } from '../data/defaultTasks';
 
 const TASKS_KEY = 'kajkori_tasks';
 const BIDS_KEY = 'kajkori_my_bids';
+const USER_BIDS_COUNT_KEY = 'kajkori_user_bids_count';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
@@ -209,6 +210,37 @@ export function withdrawBid(bidId) {
   }
 
   return { updatedBids, updatedTasks };
+}
+
+export function getUserBidsCount() {
+  const stored = parseInt(localStorage.getItem(USER_BIDS_COUNT_KEY) || '', 10);
+  if (!Number.isNaN(stored)) return stored;
+  return getLocalBids().length;
+}
+
+export function incrementUserBidsCount() {
+  const next = getUserBidsCount() + 1;
+  localStorage.setItem(USER_BIDS_COUNT_KEY, String(next));
+  return next;
+}
+
+export async function placeQuickBid(task) {
+  const existingTasks = getLocalTasks();
+  const updatedTasks = existingTasks.map((t) =>
+    String(t.id) === String(task.id) ? { ...t, bids: (t.bids || 0) + 1 } : t
+  );
+  saveLocalTasks(updatedTasks);
+  const nextBidsCount = incrementUserBidsCount();
+
+  try {
+    if (import.meta.env.VITE_API_URL && !String(task.id).startsWith('task_')) {
+      await api.patch(`/tasks/${task.id}/bid`);
+    }
+  } catch {
+    // Local count already incremented
+  }
+
+  return { updatedTasks, nextBidsCount };
 }
 
 export async function updateTaskDetails(taskId, updates) {
