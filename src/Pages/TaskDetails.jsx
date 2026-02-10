@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, DollarSign, Users, Star, Send, CheckCircle, Clock, ShieldCheck } from 'lucide-react';
 import { CATEGORY_LABELS } from '../data/defaultTasks';
 import { fetchTaskById, submitBidForTask } from '../services/taskService';
+import LoadingSpinner from '../Components/LoadingSpinner';
 
 const TaskDetails = () => {
   const { id } = useParams();
@@ -45,7 +46,7 @@ const TaskDetails = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <p className="text-sm font-semibold text-slate-500">Loading project details...</p>
+        <LoadingSpinner label="Loading project details..." />
       </div>
     );
   }
