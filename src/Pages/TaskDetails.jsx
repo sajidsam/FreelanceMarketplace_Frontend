@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, DollarSign, Users, Star, Send, CheckCircle, Clock,
 import { CATEGORY_LABELS } from '../data/defaultTasks';
 import { fetchTaskById, submitBidForTask } from '../services/taskService';
 import LoadingSpinner from '../Components/LoadingSpinner';
+import { formatPostedDate } from '../utils/formatters';
 
 const TaskDetails = () => {
   const { id } = useParams();
@@ -136,8 +137,11 @@ const TaskDetails = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span>Posted by <strong className="text-slate-800">{task.client || 'Anonymous Client'}</strong></span>
+            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>
+                Posted by <strong className="text-slate-800">{task.client || 'Anonymous Client'}</strong> on{' '}
+                <strong className="text-slate-700">{formatPostedDate(task.createdAt)}</strong>
+              </span>
               <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold">
                 <ShieldCheck className="w-4 h-4" /> Escrow Protected
               </span>

@@ -3,14 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Search, Filter, Calendar, Users, DollarSign, Briefcase, Send, X, Star, CheckCircle, RotateCcw, ArrowUpDown } from 'lucide-react';
 import { CATEGORY_LABELS } from '../data/defaultTasks';
 import { fetchAllTasks, getLocalTasks, submitBidForTask } from '../services/taskService';
-
-const parseMaxBudget = (budgetStr) => {
-  if (!budgetStr) return 1000;
-  const parts = budgetStr.replace(/[$,]/g, '').split('-');
-  const raw = parts.length > 1 ? parts[1] : parts[0];
-  const parsed = parseInt(raw.trim(), 10);
-  return Number.isNaN(parsed) ? 1000 : parsed;
-};
+import { parseMaxBudget, formatPostedDate } from '../utils/formatters';
 
 const BrowseTask = () => {
   const [searchParams] = useSearchParams();
@@ -291,9 +284,11 @@ const BrowseTask = () => {
                     </div>
 
                     <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
+                      <div className="flex items-center gap-2 text-xs text-slate-500 font-semibold">
                         <Users className="w-3.5 h-3.5 text-slate-400" />
                         <span>{task.bids || 0} proposals</span>
+                        <span className="text-slate-300">·</span>
+                        <span className="text-[11px] text-slate-400">{formatPostedDate(task.createdAt)}</span>
                       </div>
 
                       <div className="flex items-center gap-2">
