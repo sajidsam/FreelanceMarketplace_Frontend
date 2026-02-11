@@ -181,6 +181,7 @@ export async function submitBidForTask(task, bidInput) {
 
   const existingBids = getLocalBids();
   saveLocalBids([newBid, ...existingBids]);
+  const nextBidsCount = incrementUserBidsCount();
 
   try {
     if (import.meta.env.VITE_API_URL && !String(task.id).startsWith('task_')) {
@@ -190,7 +191,7 @@ export async function submitBidForTask(task, bidInput) {
     // Local bid is already saved
   }
 
-  return { updatedTasks, newBid };
+  return { updatedTasks, newBid, nextBidsCount };
 }
 
 export function withdrawBid(bidId) {
