@@ -1,39 +1,96 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Briefcase, ArrowLeft, Mail, Lock, User, ShieldCheck, Sparkles, Star, Users } from 'lucide-react';
+import { Briefcase, ArrowLeft, Mail, Lock, User, ShieldCheck, Sparkles, Star, Users, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { AuthContext } from '../Providers/AuthContext';
 
 const SignIn = () => {
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
-  
+  const [showPassword, setShowPassword] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
+  const authContext = useContext(AuthContext);
 
-  const handleSubmit = (e) => {
+  const persistSession = (userSession) => {
+    localStorage.setItem("kajkori_user", JSON.stringify(userSession));
+    window.dispatchEvent(new Event("auth-change"));
+    navigate("/");
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password || (isSignUp && !name)) return;
+    setErrorMsg("");
+
+    if (!email.trim() || !password || (isSignUp && !name.trim())) {
+      setErrorMsg("Please fill in all required fields.");
+      return;
+    }
+
+    if (isSignUp && password.length < 6) {
+      setErrorMsg("Password must be at least 6 characters long.");
+      return;
+    }
 
     setIsSubmitting(true);
 
-    // Simulate server auth request delay
-    setTimeout(() => {
-      const userSession = {
-        name: isSignUp ? name : email.split('@')[0],
-        email: email,
-        avatar: ""
-      };
+    try {
+      if (authContext && isSignUp) {
+        const result = await authContext.createUser(email.trim(), password);
+        await authContext.updateUserProfile(name.trim(), "");
+        persistSession({
+          name: name.trim(),
+          email: result.user.email,
+          avatar: result.user.photoURL || ""
+        });
+        return;
+      }
 
-      // Set user session in localStorage
-      localStorage.setItem("kajkori_user", JSON.stringify(userSession));
-      
-      // Dispatch an event to update Navbar state
-      window.dispatchEvent(new Event("auth-change"));
+      if (authContext && !isSignUp) {
+        const result = await authContext.signIn(email.trim(), password);
+        persistSession({
+          name: result.user.displayName || email.split('@')[0],
+          email: result.user.email,
+          avatar: result.user.photoURL || ""
+        });
+        return;
+      }
+    } catch (err) {
+      // Surface real auth rejections, but keep local demo fallback if API key is unavailable
+      if (err?.code && !err.code.includes("api-key") && !err.code.includes("network-request-failed")) {
+        setErrorMsg(err.message.replace("Firebase: ", ""));
+        setIsSubmitting(false);
+        return;
+      }
+    }
 
+    // Fallback local session
+    persistSession({
+      name: isSignUp ? name.trim() : email.split('@')[0],
+      email: email.trim(),
+      avatar: ""
+    });
+    setIsSubmitting(false);
+  };
+
+  const handleGoogleSignIn = async () => {
+    if (!authContext?.googleSignIn) return;
+    setErrorMsg("");
+    setIsSubmitting(true);
+    try {
+      const result = await authContext.googleSignIn();
+      persistSession({
+        name: result.user.displayName || result.user.email?.split('@')[0] || "User",
+        email: result.user.email,
+        avatar: result.user.photoURL || ""
+      });
+    } catch (err) {
+      setErrorMsg(err?.message ? err.message.replace("Firebase: ", "") : "Google sign-in failed.");
       setIsSubmitting(false);
-      navigate("/");
-    }, 1200);
+    }
   };
 
   return (
@@ -125,6 +182,13 @@ const SignIn = () => {
             </p>
           </div>
 
+          {errorMsg && (
+            <div className="mb-5 flex items-start gap-2 rounded-xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs text-red-300">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-5">
             {isSignUp && (
               <div>
@@ -169,13 +233,21 @@ const SignIn = () => {
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/60 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-xs font-semibold"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-900/60 border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-xs font-semibold"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 cursor-pointer"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 
@@ -189,6 +261,21 @@ const SignIn = () => {
               ) : (
                 isSignUp ? "Register & Enter Dashboard" : "Sign In & Enter Dashboard"
               )}
+            </button>
+
+            <div className="relative flex items-center py-1">
+              <div className="flex-grow border-t border-slate-800" />
+              <span className="mx-3 text-[10px] uppercase tracking-wider text-slate-500 font-semibold">or</span>
+              <div className="flex-grow border-t border-slate-800" />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleGoogleSignIn}
+              disabled={isSubmitting}
+              className="w-full py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              Continue with Google
             </button>
           </form>
 
