@@ -1,24 +1,25 @@
 import React from 'react';
-import { Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router-dom';
 import Home from '../Pages/Home';
 import AddTask from '../Pages/AddTask';
 import BrowseTask from '../Pages/BrowseTask';
 import MyTask from '../Pages/MyTask';
 import HomeLayout from '../Layout/HomeLayout';
-import SignUp from '../Pages/SignIn';
+import SignIn from '../Pages/SignIn';
+import NotFound from '../Pages/NotFound';
 
 const AllRoutes = () => {
     return (
         <Routes>
             <Route path='/' element={<HomeLayout />}>
-                <Route index path='/' element={<Home />}></Route>
-                <Route path='/add-task' element={<AddTask />}></Route>
-                <Route path='/browse-tasks' element={<BrowseTask />}></Route>
-                <Route path='/my-tasks' element={<MyTask />}></Route>
+                <Route index element={<Home />} />
+                <Route path='/add-task' element={<AddTask />} />
+                <Route path='/browse-tasks' element={<BrowseTask />} />
+                <Route path='/my-tasks' element={<MyTask />} />
             </Route>
-            <Route>
-                <Route path='/sign-up' element={<SignUp/>}></Route>
-            </Route>
+            <Route path='/sign-up' element={<SignIn />} />
+            <Route path='/sign-in' element={<SignIn />} />
+            <Route path='*' element={<NotFound />} />
         </Routes>
     );
 };
