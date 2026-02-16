@@ -5,6 +5,7 @@ import AddTask from '../Pages/AddTask';
 import BrowseTask from '../Pages/BrowseTask';
 import MyTask from '../Pages/MyTask';
 import TaskDetails from '../Pages/TaskDetails';
+import UpdateTask from '../Pages/UpdateTask';
 import Profile from '../Pages/Profile';
 import PrivateRoute from '../Components/PrivateRoute';
 import HomeLayout from '../Layout/HomeLayout';
@@ -39,6 +40,14 @@ const AllRoutes = () => {
                     element={
                         <PrivateRoute>
                             <MyTask />
+                        </PrivateRoute>
+                    }
+                />
+                <Route
+                    path='/update-task/:id'
+                    element={
+                        <PrivateRoute>
+                            <UpdateTask />
                         </PrivateRoute>
                     }
                 />
