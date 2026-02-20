@@ -244,6 +244,18 @@ export async function placeQuickBid(task) {
   return { updatedTasks, nextBidsCount };
 }
 
+export async function fetchTaskBids(taskId) {
+  try {
+    if (import.meta.env.VITE_API_URL && taskId && !String(taskId).startsWith('task_')) {
+      const { data } = await api.get(`/tasks/${taskId}/bids`);
+      if (Array.isArray(data)) return data;
+    }
+  } catch {
+    // Fallback to localStorage bids
+  }
+  return getLocalBids().filter((b) => String(b.taskId) === String(taskId));
+}
+
 export async function updateTaskDetails(taskId, updates) {
   const existingTasks = getLocalTasks();
   const updatedTasks = existingTasks.map((t) =>

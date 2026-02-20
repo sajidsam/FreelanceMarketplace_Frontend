@@ -6,6 +6,7 @@ import {
   deleteTaskById,
   getLocalBids,
   withdrawBid,
+  fetchTaskBids,
 } from '../services/taskService';
 import { useAuthUser } from '../hooks/useAuthUser';
 import { AuthContext } from '../Providers/AuthContext';
@@ -26,6 +27,16 @@ const MyTask = () => {
   const [myBids, setMyBids] = useState(() => getLocalBids());
   const [isLoading, setIsLoading] = useState(true);
   const [selectedBidsTask, setSelectedBidsTask] = useState(null);
+  const [taskBidsList, setTaskBidsList] = useState([]);
+  const [loadingBids, setLoadingBids] = useState(false);
+
+  const handleOpenBidsModal = async (task) => {
+    setSelectedBidsTask(task);
+    setLoadingBids(true);
+    const bids = await fetchTaskBids(task.id);
+    setTaskBidsList(bids);
+    setLoadingBids(false);
+  };
 
   useEffect(() => {
     let active = true;
@@ -181,7 +192,7 @@ const MyTask = () => {
                             </button>
                             <button
                               type="button"
-                              onClick={() => setSelectedBidsTask(task)}
+                              onClick={() => handleOpenBidsModal(task)}
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" /> Bids ({task.bids || 0})
@@ -276,10 +287,31 @@ const MyTask = () => {
               <strong className="text-slate-700 dark:text-slate-200">{selectedBidsTask.budget}</strong>
             </p>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
-              {(selectedBidsTask.bids || 0) > 0
-                ? `${selectedBidsTask.bids} freelancer proposal(s) have been placed on this listing.`
-                : 'No bids have been placed on this task yet.'}
+            <div className="space-y-3 max-h-64 overflow-y-auto">
+              {loadingBids ? (
+                <LoadingSpinner label="Loading bids..." />
+              ) : taskBidsList.length > 0 ? (
+                taskBidsList.map((bid, idx) => (
+                  <div
+                    key={bid._id || bid.bidId || idx}
+                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-xs"
+                  >
+                    <div className="flex justify-between font-bold text-slate-800 dark:text-slate-100 mb-1">
+                      <span>{bid.freelancerName || 'Freelancer'}</span>
+                      <span className="text-emerald-600">{bid.bidAmount}</span>
+                    </div>
+                    <p className="text-slate-500 dark:text-slate-400">
+                      Delivery: {bid.deliveryDays} · {bid.proposal}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                  {(selectedBidsTask.bids || 0) > 0
+                    ? `${selectedBidsTask.bids} bid(s) recorded on this task.`
+                    : 'No bids have been placed on this task yet.'}
+                </div>
+              )}
             </div>
 
             <button
