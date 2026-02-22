@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Briefcase, User, LogOut, Menu, X, PlusCircle, Search, Compass, FolderKanban, Sun, Moon } from "lucide-react";
+import { Tooltip } from "react-tooltip";
 import { useAuthUser } from "../hooks/useAuthUser";
 import { AuthContext } from "../Providers/AuthContext";
 import { notifySuccess } from "../utils/notify";
@@ -353,6 +354,7 @@ const Navbar = () => {
           </div>
         </div>
       )}
+      <Tooltip id="nav-tooltip" place="bottom" />
     </nav>
   );
 };

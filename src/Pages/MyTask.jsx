@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { FolderKanban, Clock, DollarSign, Users, Trash2, Pencil, Eye, PlusCircle, X } from 'lucide-react';
+import { Tooltip } from 'react-tooltip';
 import {
   fetchMyPostedTasks,
   deleteTaskById,
@@ -179,6 +180,8 @@ const MyTask = () => {
                           <div className="flex items-center justify-end gap-2">
                             <Link
                               to={`/update-task/${task.id}`}
+                              data-tooltip-id="task-actions-tooltip"
+                              data-tooltip-content="Edit this posted task"
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
                             >
                               <Pencil className="w-3.5 h-3.5" /> Update
@@ -186,6 +189,8 @@ const MyTask = () => {
                             <button
                               type="button"
                               onClick={() => handleDeleteTask(task)}
+                              data-tooltip-id="task-actions-tooltip"
+                              data-tooltip-content="Delete this task permanently"
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" /> Delete
@@ -193,6 +198,8 @@ const MyTask = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenBidsModal(task)}
+                              data-tooltip-id="task-actions-tooltip"
+                              data-tooltip-content="View submitted bids on this task"
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" /> Bids ({task.bids || 0})
@@ -324,6 +331,7 @@ const MyTask = () => {
           </div>
         </div>
       )}
+      <Tooltip id="task-actions-tooltip" place="top" />
     </div>
   );
 };
