@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   
@@ -96,7 +98,7 @@ body, nav, div, section, footer, button, a, table, tr, td, th, input, select, te
 .dark .text-slate-500 {
   color: #94a3b8 !important;
 }
-.dark .border-slate-250, .dark .border-slate-200, .dark .border-slate-200\/60, .dark .border-slate-100 {
+.dark .border-slate-300, .dark .border-slate-200, .dark .border-slate-200\/60, .dark .border-slate-100 {
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 .dark input, .dark select, .dark textarea {
