@@ -165,18 +165,18 @@ const MyTask = () => {
                             {task.title}
                           </Link>
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-6 py-4 whitespace-nowrap">
                           <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
                             {formatCategoryLabel(task.category)}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-slate-600 dark:text-slate-300 font-medium">
+                        <td className="px-6 py-4 text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">
                           {task.deadline || task.duration || 'TBD'}
                         </td>
-                        <td className="px-6 py-4 font-extrabold text-emerald-600">
+                        <td className="px-6 py-4 font-extrabold text-emerald-600 whitespace-nowrap">
                           {task.budget}
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center justify-end gap-2">
                             <Link
                               to={`/update-task/${task.id}`}
