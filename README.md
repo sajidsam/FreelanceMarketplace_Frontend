@@ -1,31 +1,37 @@
-# KajKori - Freelance Marketplace
+# KajKori - Freelance Task Marketplace
 
-A modern, responsive **Freelance Marketplace** web application built with **React**, **Tailwind CSS**, **React Router**, and **Firebase Authentication**. This platform allows clients to post projects and freelancers to browse, filter, and bid on tasks in an interactive workspace.
+## Purpose
 
-**Live Demo:** [Click here](https://freelance-marketplace-frontend-lemon.vercel.app/)
+**KajKori** is a full-stack Freelance Task Marketplace platform that helps individuals and businesses find skilled freelancers for small and medium tasks, and helps freelancers discover work opportunities. Users can post tasks, browse active listings, view task details, place bids, and manage their posted tasks based on skills, budget, and deadlines.
 
----
-
-## Features
-
-* **Home Page** – Hero search, trending task carousel, service categories, featured tasks by deadline, and testimonials.
-* **Add Task** – Interactive task creation studio with live preview card, deadline selection, and budget range validation.
-* **Browse Tasks** – Keyword search, category filter, max-budget slider, sorting (`Newest`, `Budget`, `Most Proposals`), and quick bid modal.
-* **Task Details (`/tasks/:id`)** – Dedicated task overview page with client rating, required skills, and proposal submission form.
-* **My Workspace (`/my-tasks`)** – Dual Freelancer & Client dashboard for tracking/withdrawing submitted bids, editing posted tasks, hiring applicants, and marking tasks completed.
-* **Profile Settings (`/profile`)** – Protected route (`PrivateRoute`) for viewing workspace metrics and updating display name & headline.
-* **Authentication (`/sign-in`, `/sign-up`)** – Email/password and Google sign-in via Firebase Auth with local session persistence.
-* **Dark & Light Mode** – Persistent theme toggle in the responsive navigation bar.
+**Live Site URL:** [https://freelance-marketplace-frontend-lemon.vercel.app/](https://freelance-marketplace-frontend-lemon.vercel.app/)
 
 ---
 
-## Tech Stack
+## Key Features
 
-* **Frontend:** React 19, React Router v7, Zustand
-* **Styling:** Tailwind CSS v4
-* **Icons:** Lucide React, React Icons, FontAwesome
-* **Auth & HTTP:** Firebase Authentication, Axios
-* **Deployment:** Vercel
+* **Dynamic Home & Featured Tasks by Deadline:** Interactive hero section with `react-simple-typewriter`, multi-slide project banner carousel, service categories, and a dynamic 6-card Featured Tasks section sorted by nearest deadlines first.
+* **Email/Password & Google Authentication:** Dedicated Login (`/login`) and Register (`/register` with `Name`, `Email`, `photoURL`, and strict uppercase/lowercase/6+ character password validation) powered by Firebase Authentication with session persistence on page reload.
+* **Protected Task Management (CRUD):** Private routes for **Add Task** (`/add-task`), **Task Details** (`/tasks/:id`), **My Posted Tasks** (`/my-tasks` table view), and **Update Task** (`/update-task/:id`) with read-only user identity fields.
+* **Interactive Bidding & Opportunity Counter:** Freelancers can submit proposals and track `"You bid for {bidsCount} opportunities."` at the top of the Task Details page, while clients can inspect submitted bids per task.
+* **Toast & SweetAlert2 Feedback:** Clean error/success feedback using `react-hot-toast` and SweetAlert2 delete confirmation dialogs without native browser alerts.
+* **Dark/Light Theme Toggle & Tooltips:** Persistent class-based dark/light mode toggle in the responsive Navbar and interactive `react-tooltip` hints across navigation and workspace controls.
+
+---
+
+## npm Packages Used
+
+* `react` & `react-dom`
+* `react-router` & `react-router-dom`
+* `firebase`
+* `axios`
+* `zustand`
+* `tailwindcss` & `@tailwindcss/vite`
+* `lucide-react`, `react-icons`, & `@fortawesome/react-fontawesome`
+* `react-hot-toast`
+* `sweetalert2`
+* `react-simple-typewriter`
+* `react-tooltip`
 
 ---
 
@@ -48,8 +54,10 @@ src/
 │   ├── BrowseTask.jsx
 │   ├── TaskDetails.jsx
 │   ├── MyTask.jsx
+│   ├── UpdateTask.jsx
 │   ├── Profile.jsx
-│   ├── SignIn.jsx
+│   ├── Login.jsx
+│   ├── Register.jsx
 │   └── NotFound.jsx
 ├── Providers/
 │   ├── AuthContext.js
@@ -61,7 +69,8 @@ src/
 ├── store/
 │   └── useAuthStore.js
 ├── utils/
-│   └── formatters.js
+│   ├── formatters.js
+│   └── notify.js
 ├── data/
 │   └── defaultTasks.js
 ├── config/
@@ -91,7 +100,7 @@ src/
    npm install
    ```
 
-3. Configure environment variables in `.env`:
+3. Configure environment variables in `.env` (see `.env.example`):
 
    ```env
    VITE_API_URL=http://localhost:5000
@@ -104,21 +113,11 @@ src/
    VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
    ```
 
-4. Run the development server:
+4. Run locally:
 
    ```bash
    npm run dev
    ```
-
-5. Open [http://localhost:5173](http://localhost:5173) to view in your browser.
-
----
-
-## Deployment
-
-This project is deployed on **Vercel**. Changes pushed to the `main` branch automatically update the live site.
-
-**Live Link:** [https://freelance-marketplace-frontend-lemon.vercel.app/](https://freelance-marketplace-frontend-lemon.vercel.app/)
 
 ---
 
