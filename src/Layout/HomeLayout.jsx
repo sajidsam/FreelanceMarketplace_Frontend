@@ -1,16 +1,18 @@
 import React from 'react';
-import { Outlet } from 'react-router';
+import { Outlet } from 'react-router-dom';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
+import BackToTopButton from '../Components/BackToTopButton';
 
-const Layout = () => {
+const HomeLayout = () => {
     return (
         <>
-        <Header></Header>
-        <Outlet></Outlet>
-        <Footer></Footer>
+            <Header />
+            <Outlet />
+            <Footer />
+            <BackToTopButton />
         </>
     );
 };
 
-export default Layout;
+export default HomeLayout;
