@@ -8,7 +8,9 @@ const Footer = () => {
 
   const handleSubscribe = (e) => {
     e.preventDefault();
-    if (email.trim()) {
+    const cleaned = email.trim();
+    if (cleaned) {
+      localStorage.setItem("kajkori_newsletter_email", cleaned);
       setSubscribed(true);
       setEmail("");
       setTimeout(() => setSubscribed(false), 5000);
@@ -108,38 +110,38 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Company links */}
+          {/* Quick Links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-200 mb-4">
-              Company
+              Categories
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#" className="hover:text-emerald-400 transition">About Us</a>
+                <Link to="/browse-tasks?category=dev" className="hover:text-emerald-400 transition">Software & Dev</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-emerald-400 transition">Careers</a>
+                <Link to="/browse-tasks?category=design" className="hover:text-emerald-400 transition">UI/UX & Design</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-emerald-400 transition">Press & Media</a>
+                <Link to="/browse-tasks?category=marketing" className="hover:text-emerald-400 transition">Digital Marketing</Link>
               </li>
             </ul>
           </div>
 
-          {/* Legal links */}
+          {/* Account links */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-200 mb-4">
-              Legal & Support
+              Account
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#" className="hover:text-emerald-400 transition">Terms of Service</a>
+                <Link to="/sign-in" className="hover:text-emerald-400 transition">Sign In</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-emerald-400 transition">Privacy Policy</a>
+                <Link to="/sign-up" className="hover:text-emerald-400 transition">Create Account</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-emerald-400 transition">Security Help Center</a>
+                <Link to="/profile" className="hover:text-emerald-400 transition">Profile Settings</Link>
               </li>
             </ul>
           </div>
@@ -153,16 +155,16 @@ const Footer = () => {
           </p>
 
           <div className="flex gap-4">
-            <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="Facebook">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="Facebook">
               <Facebook className="w-4 h-4" />
             </a>
-            <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="Twitter">
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="Twitter">
               <Twitter className="w-4 h-4" />
             </a>
-            <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="LinkedIn">
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="LinkedIn">
               <Linkedin className="w-4 h-4" />
             </a>
-            <a href="#" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="GitHub">
+            <a href="https://github.com/sajidsam/FreelanceMarketplace_Frontend" target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-800 hover:bg-emerald-600 hover:text-white transition duration-200" aria-label="GitHub">
               <Github className="w-4 h-4" />
             </a>
           </div>
