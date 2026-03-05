@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play, Landmark, Calendar, Users, Heart, Star, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Pause, Play, Calendar, Users, Star, Sparkles } from 'lucide-react';
 
 const Carousel = () => {
     // Premium Mock Gigs/Tasks for Carousel
@@ -59,9 +60,9 @@ const Carousel = () => {
     const [touchStart, setTouchStart] = useState(null);
     const [touchEnd, setTouchEnd] = useState(null);
 
-    const nextSlide = () => {
+    const nextSlide = useCallback(() => {
         setCurrentSlide((prev) => (prev === featuredTasks.length - 1 ? 0 : prev + 1));
-    };
+    }, [featuredTasks.length]);
 
     const prevSlide = () => {
         setCurrentSlide((prev) => (prev === 0 ? featuredTasks.length - 1 : prev - 1));
@@ -72,7 +73,7 @@ const Carousel = () => {
         if (!isAutoPlaying) return;
         const interval = setInterval(nextSlide, 4500);
         return () => clearInterval(interval);
-    }, [isAutoPlaying, currentSlide]);
+    }, [isAutoPlaying, nextSlide]);
 
     const handleTouchStart = (e) => setTouchStart(e.targetTouches[0].clientX);
     const handleTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
@@ -215,18 +216,18 @@ const Carousel = () => {
                                 </div>
 
                                 <div className="mt-8 flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-200/60">
-                                    <a
-                                        href="/browse-tasks"
+                                    <Link
+                                        to="/browse-tasks"
                                         className="flex-grow py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-1.5 active:scale-95"
                                     >
                                         View Details
-                                    </a>
-                                    <a
-                                        href="/browse-tasks"
+                                    </Link>
+                                    <Link
+                                        to="/browse-tasks"
                                         className="py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all shadow-md shadow-emerald-100 flex items-center justify-center gap-1.5 active:scale-95"
                                     >
                                         Place Instant Bid
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>
@@ -243,7 +244,7 @@ const Carousel = () => {
                         className={`h-2.5 rounded-full transition-all duration-300 ${
                             i === currentSlide 
                                 ? "w-8 bg-emerald-600 shadow-sm" 
-                                : "w-2.5 bg-slate-200 hover:bg-slate-350"
+                                : "w-2.5 bg-slate-200 hover:bg-slate-300"
                         }`}
                         aria-label={`Slide ${i + 1}`}
                     />
