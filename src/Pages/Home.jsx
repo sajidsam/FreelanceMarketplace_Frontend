@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, Sparkles, Code, Palette, Megaphone, BarChart, ShieldCheck, Zap, Star, Users, CheckCircle, TrendingUp, ArrowRight, Clock, Briefcase, Award, Quote } from 'lucide-react';
+import { Search, Sparkles, Code, Palette, Megaphone, BarChart, ShieldCheck, Zap, Star, Users, CheckCircle, ArrowRight, Clock, Briefcase, Quote } from 'lucide-react';
 import Carousel from '../Components/Carousel';
+import { fetchAllTasks, getLocalTasks } from '../services/taskService';
+
+const sortFeatured = (tasks) =>
+  [...tasks]
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 6);
 
 const Home = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [featuredTasks, setFeaturedTasks] = useState([]);
+  const [featuredTasks, setFeaturedTasks] = useState(() => sortFeatured(getLocalTasks()));
   const navigate = useNavigate();
 
   const handleSearchSubmit = (e) => {
@@ -17,16 +23,17 @@ const Home = () => {
     }
   };
 
-  // Load and sort featured tasks by deadline (most recent first)
+  // Sync featured tasks from API when configured
   useEffect(() => {
-    const storedTasks = localStorage.getItem('kajkori_tasks');
-    if (storedTasks) {
-      const allTasks = JSON.parse(storedTasks);
-      const sorted = allTasks
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-        .slice(0, 6);
-      setFeaturedTasks(sorted);
-    }
+    let active = true;
+    fetchAllTasks().then((tasks) => {
+      if (active) {
+        setFeaturedTasks(sortFeatured(tasks));
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = [
@@ -110,7 +117,7 @@ const Home = () => {
               { val: "15 Min", label: "Avg. Hiring Time" },
             ].map((stat, i) => (
               <div key={i} className="text-center">
-                <p className="text-2xl md:text-3xl font-extrabold text-slate-900 bg-gradient-to-r from-slate-950 to-slate-750 bg-clip-text text-transparent">{stat.val}</p>
+                <p className="text-2xl md:text-3xl font-extrabold text-slate-900 bg-gradient-to-r from-slate-950 to-slate-700 bg-clip-text text-transparent">{stat.val}</p>
                 <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-1">{stat.label}</p>
               </div>
             ))}
