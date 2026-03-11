@@ -180,7 +180,7 @@ const Home = () => {
       </section>
 
       {/* Featured Tasks Section - Sorted by Deadline */}
-      <section className="py-16 bg-white border-y border-slate-100 relative">
+      <section className="py-16 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
@@ -231,7 +231,7 @@ const Home = () => {
                     {task.description}
                   </p>
 
-                  <div className="grid grid-cols-2 gap-3 p-3 bg-slate-100/50 rounded-lg mb-4 text-xs">
+                  <div className="grid grid-cols-2 gap-3 p-3 bg-slate-100/50 dark:bg-slate-900/60 rounded-lg mb-4 text-xs">
                     <div>
                       <span className="text-[10px] text-slate-500 font-semibold block uppercase">Budget</span>
                       <span className="font-bold text-emerald-600">{task.budget}</span>

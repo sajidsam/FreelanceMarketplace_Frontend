@@ -108,7 +108,7 @@ const BrowseTask = () => {
     searchQuery.trim() !== '' || selectedCategory !== 'all' || maxBudgetFilter < 5000 || sortBy !== 'newest';
 
   return (
-    <div className="relative min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8">
       <div className="absolute top-[10%] left-[-10%] w-[35%] h-[35%] rounded-full bg-emerald-400/5 blur-3xl -z-10 animate-glow" />
       <div className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-400/5 blur-3xl -z-10 animate-glow" />
 
@@ -140,7 +140,7 @@ const BrowseTask = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-1 space-y-6 lg:sticky lg:top-24 h-fit">
-            <div className="bg-white rounded-2xl border border-slate-200/60 p-5 shadow-xl shadow-slate-100/50">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/60 dark:border-slate-800 p-5 shadow-xl">
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
                   <Filter className="w-4 h-4 text-emerald-500" /> Search Filters
