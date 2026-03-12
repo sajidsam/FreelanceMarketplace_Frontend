@@ -63,6 +63,38 @@ export const DEFAULT_TASKS = [
     bids: 19,
     createdAt: '2026-03-01T10:00:00.000Z',
   },
+  {
+    id: 'task_5',
+    title: 'React Native Mobile Checkout Flow & Stripe Integration',
+    category: 'dev',
+    description:
+      'Implement a fast multi-step mobile checkout screen with Apple Pay, Google Pay, and Stripe PaymentIntent integration.',
+    budget: '$900 - $1,400',
+    minVal: 900,
+    duration: '2 weeks',
+    deadline: '2026-04-25',
+    client: 'NovaCart',
+    clientRating: 4.9,
+    skills: ['React Native', 'TypeScript', 'Stripe', 'REST API'],
+    bids: 8,
+    createdAt: '2026-02-28T10:00:00.000Z',
+  },
+  {
+    id: 'task_6',
+    title: 'SaaS Brand Identity & Interactive Design System',
+    category: 'design',
+    description:
+      'Create a cohesive component library in Figma with typography scales, dark-mode tokens, and marketing hero illustrations.',
+    budget: '$700 - $1,100',
+    minVal: 700,
+    duration: '10 days',
+    deadline: '2026-04-20',
+    client: 'MetricPulse',
+    clientRating: 4.8,
+    skills: ['Figma', 'Design System', 'UI/UX', 'Prototyping'],
+    bids: 13,
+    createdAt: '2026-02-27T10:00:00.000Z',
+  },
 ];
 
 export const CATEGORY_LABELS = {
