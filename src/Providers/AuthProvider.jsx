@@ -13,29 +13,43 @@ import { AuthContext } from "./AuthContext";
 
 const googleProvider = new GoogleAuthProvider();
 
+const createConfigError = () => {
+    const err = new Error("Firebase is not configured in this environment.");
+    err.code = "auth/missing-api-key";
+    return err;
+};
+
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(Boolean(auth));
 
     const createUser = (email, password) => {
+        if (!auth) return Promise.reject(createConfigError());
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
     };
 
     const signIn = (email, password) => {
+        if (!auth) return Promise.reject(createConfigError());
         setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
     };
 
     const googleSignIn = () => {
+        if (!auth) return Promise.reject(createConfigError());
         setLoading(true);
         return signInWithPopup(auth, googleProvider);
     };
 
     const logOut = async () => {
-        setLoading(true);
         localStorage.removeItem("kajkori_user");
         window.dispatchEvent(new Event("auth-change"));
+        if (!auth) {
+            setUser(null);
+            setLoading(false);
+            return;
+        }
+        setLoading(true);
         try {
             await signOut(auth);
         } finally {
@@ -45,6 +59,7 @@ const AuthProvider = ({ children }) => {
     };
 
     const updateUserProfile = (name, photo) => {
+        if (!auth?.currentUser) return Promise.resolve();
         return updateProfile(auth.currentUser, {
             displayName: name,
             photoURL: photo
@@ -52,6 +67,7 @@ const AuthProvider = ({ children }) => {
     };
 
     useEffect(() => {
+        if (!auth) return undefined;
         const unsubscribe = onAuthStateChanged(auth, currentUser => {
             setUser(currentUser);
             if (currentUser) {
