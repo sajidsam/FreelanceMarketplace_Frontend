@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Briefcase, User, LogOut, Menu, X, PlusCircle, Search, Compass, FolderKanban, Sun, Moon } from "lucide-react";
+import { useAuthUser } from "../hooks/useAuthUser";
 
 const Navbar = () => {
-  const [user, setUser] = useState(null);
+  const user = useAuthUser();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem("kajkori_theme") || "light");
@@ -23,34 +24,10 @@ const Navbar = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
 
-  // Load user from localStorage on mount and periodically to keep in sync
-  useEffect(() => {
-    const checkUser = () => {
-      const storedUser = localStorage.getItem("kajkori_user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      } else {
-        setUser(null);
-      }
-    };
-    
-    checkUser();
-    
-    // Set up an event listener for custom auth events or storage changes
-    window.addEventListener("storage", checkUser);
-    window.addEventListener("auth-change", checkUser);
-    
-    return () => {
-      window.removeEventListener("storage", checkUser);
-      window.removeEventListener("auth-change", checkUser);
-    };
-  }, []);
-
   const handleLogout = () => {
     localStorage.removeItem("kajkori_user");
-    setUser(null);
     setIsDropdownOpen(false);
-    // Dispatch auth-change event to other components
+    setIsMobileMenuOpen(false);
     window.dispatchEvent(new Event("auth-change"));
     navigate("/");
   };
