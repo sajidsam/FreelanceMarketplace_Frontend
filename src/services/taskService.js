@@ -153,3 +153,21 @@ export function withdrawBid(bidId) {
 
   return { updatedBids, updatedTasks };
 }
+
+export async function updateTaskDetails(taskId, updates) {
+  const existingTasks = getLocalTasks();
+  const updatedTasks = existingTasks.map((t) =>
+    String(t.id) === String(taskId) ? { ...t, ...updates } : t
+  );
+  saveLocalTasks(updatedTasks);
+
+  try {
+    if (import.meta.env.VITE_API_URL && !String(taskId).startsWith('task_')) {
+      await api.put(`/tasks/${taskId}`, updates);
+    }
+  } catch {
+    // Local task is already updated
+  }
+
+  return updatedTasks;
+}

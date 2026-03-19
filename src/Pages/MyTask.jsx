@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FolderKanban, CheckCircle2, Clock, Star, DollarSign, Users, Award, X, Trash2 } from 'lucide-react';
-import { getLocalTasks, saveLocalTasks, getLocalBids, withdrawBid } from '../services/taskService';
+import { FolderKanban, CheckCircle2, Clock, Star, DollarSign, Users, Award, X, Trash2, Pencil } from 'lucide-react';
+import { getLocalTasks, saveLocalTasks, getLocalBids, withdrawBid, updateTaskDetails } from '../services/taskService';
 import { useAuthUser } from '../hooks/useAuthUser';
 
 const MyTask = () => {
@@ -13,6 +13,10 @@ const MyTask = () => {
   const [myTasks, setMyTasks] = useState(() => getLocalTasks());
   const [statusNotice, setStatusNotice] = useState("");
   const [confirmCancelId, setConfirmCancelId] = useState(null);
+  const [editingTask, setEditingTask] = useState(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editBudget, setEditBudget] = useState("");
+  const [editDescription, setEditDescription] = useState("");
 
   useEffect(() => {
     const syncWorkspace = () => {
@@ -33,6 +37,26 @@ const MyTask = () => {
     setMyBids(updatedBids);
     setMyTasks(updatedTasks);
     showNotice("Proposal withdrawn from your workspace.");
+  };
+
+  const openEditModal = (task) => {
+    setEditingTask(task);
+    setEditTitle(task.title || "");
+    setEditBudget(task.budget || "");
+    setEditDescription(task.description || "");
+  };
+
+  const handleSaveTaskEdit = async (e) => {
+    e.preventDefault();
+    if (!editingTask || !editTitle.trim() || !editDescription.trim()) return;
+    const updatedTasks = await updateTaskDetails(editingTask.id, {
+      title: editTitle.trim(),
+      budget: editBudget.trim() || editingTask.budget,
+      description: editDescription.trim(),
+    });
+    setMyTasks(updatedTasks);
+    setEditingTask(null);
+    showNotice("Task listing updated.");
   };
 
   // Accept a bid action (Client view)
@@ -348,6 +372,13 @@ const MyTask = () => {
                       </div>
                       
                       <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(task)}
+                          className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                        >
+                          <Pencil className="w-3.5 h-3.5" /> Edit
+                        </button>
                         {task.status === 'In Progress' && (
                           <button
                             onClick={() => handleCompleteTask(task.id)}
@@ -427,6 +458,70 @@ const MyTask = () => {
         )}
 
       </div>
+
+      {editingTask && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 md:p-8 w-full max-w-lg relative">
+            <button
+              type="button"
+              onClick={() => setEditingTask(null)}
+              className="p-1 rounded-lg hover:bg-slate-100 absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+              aria-label="Close edit modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className="text-lg font-extrabold text-slate-900 mb-1">Edit Task Listing</h3>
+            <p className="text-xs text-slate-500 mb-5">Update the title, budget range, or scope description.</p>
+            <form onSubmit={handleSaveTaskEdit} className="space-y-4">
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Title</label>
+                <input
+                  type="text"
+                  required
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Budget Range</label>
+                <input
+                  type="text"
+                  required
+                  value={editBudget}
+                  onChange={(e) => setEditBudget(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Description</label>
+                <textarea
+                  rows={4}
+                  required
+                  value={editDescription}
+                  onChange={(e) => setEditDescription(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold focus:outline-none focus:border-emerald-500 resize-none"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditingTask(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
