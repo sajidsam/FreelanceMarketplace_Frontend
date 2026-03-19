@@ -3,19 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { Sparkles, Calendar, DollarSign, Layers, Eye, Send, CheckCircle, HelpCircle, AlertCircle } from 'lucide-react';
 import { CATEGORY_LABELS } from '../data/defaultTasks';
 import { createTask } from '../services/taskService';
-
-const getStoredUser = () => {
-  try {
-    const raw = localStorage.getItem('kajkori_user');
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-};
+import { useAuthUser } from '../hooks/useAuthUser';
 
 const AddTask = () => {
   const navigate = useNavigate();
-  const [user] = useState(getStoredUser);
+  const user = useAuthUser();
 
   // Form states
   const [title, setTitle] = useState("");

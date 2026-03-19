@@ -2,20 +2,14 @@ import React, { useState } from "react";
 import { User, Mail, Briefcase, FolderKanban, CheckCircle2, Save } from "lucide-react";
 import { getLocalBids, getLocalTasks } from "../services/taskService";
 import { getInitials } from "../utils/formatters";
+import { readStoredUser } from "../hooks/useAuthUser";
 
-const readUser = () => {
-  try {
-    const raw = localStorage.getItem("kajkori_user");
-    return raw ? JSON.parse(raw) : { name: "Freelancer", email: "user@kajkori.com" };
-  } catch {
-    return { name: "Freelancer", email: "user@kajkori.com" };
-  }
-};
+const getProfileUser = () => readStoredUser() || { name: "Freelancer", email: "user@kajkori.com" };
 
 const Profile = () => {
-  const [user, setUser] = useState(readUser);
-  const [displayName, setDisplayName] = useState(() => readUser().name || "");
-  const [headline, setHeadline] = useState(() => readUser().headline || "Full-Stack Builder & Consultant");
+  const [user, setUser] = useState(getProfileUser);
+  const [displayName, setDisplayName] = useState(() => getProfileUser().name || "");
+  const [headline, setHeadline] = useState(() => getProfileUser().headline || "Full-Stack Builder & Consultant");
   const [saved, setSaved] = useState(false);
 
   const tasksCount = getLocalTasks().length;
