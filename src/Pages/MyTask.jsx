@@ -1,40 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FolderKanban, CheckCircle2, Clock, Star, DollarSign, Users, Award, X } from 'lucide-react';
-import { getLocalTasks, saveLocalTasks, getLocalBids } from '../services/taskService';
+import { FolderKanban, CheckCircle2, Clock, Star, DollarSign, Users, Award, X, Trash2 } from 'lucide-react';
+import { getLocalTasks, saveLocalTasks, getLocalBids, withdrawBid } from '../services/taskService';
+import { useAuthUser } from '../hooks/useAuthUser';
 
 const MyTask = () => {
-  const [user, setUser] = useState(null);
+  const user = useAuthUser();
 
   // Dashboard state
   const [activeTab, setActiveTab] = useState('freelancer'); // 'freelancer' or 'client'
-  const [myBids, setMyBids] = useState([]);
-  const [myTasks, setMyTasks] = useState([]);
+  const [myBids, setMyBids] = useState(() => getLocalBids());
+  const [myTasks, setMyTasks] = useState(() => getLocalTasks());
   const [statusNotice, setStatusNotice] = useState("");
   const [confirmCancelId, setConfirmCancelId] = useState(null);
 
-  // Load state from localStorage
   useEffect(() => {
-    const checkState = () => {
-      const storedUser = localStorage.getItem("kajkori_user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      } else {
-        setUser(null);
-      }
-
+    const syncWorkspace = () => {
       setMyTasks(getLocalTasks());
       setMyBids(getLocalBids());
     };
-
-    checkState();
-    window.addEventListener("auth-change", checkState);
-    return () => window.removeEventListener("auth-change", checkState);
+    window.addEventListener("auth-change", syncWorkspace);
+    return () => window.removeEventListener("auth-change", syncWorkspace);
   }, []);
 
   const showNotice = (msg) => {
     setStatusNotice(msg);
     setTimeout(() => setStatusNotice(""), 4000);
+  };
+
+  const handleWithdrawBid = (bidId) => {
+    const { updatedBids, updatedTasks } = withdrawBid(bidId);
+    setMyBids(updatedBids);
+    setMyTasks(updatedTasks);
+    showNotice("Proposal withdrawn from your workspace.");
   };
 
   // Accept a bid action (Client view)
@@ -233,6 +231,7 @@ const MyTask = () => {
                         <th className="px-6 py-4">My Bid rate</th>
                         <th className="px-6 py-4">Delivery</th>
                         <th className="px-6 py-4">Status</th>
+                        <th className="px-6 py-4 text-right">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-sm">
@@ -246,6 +245,15 @@ const MyTask = () => {
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100 text-amber-700 text-xs font-bold">
                               <Clock className="w-3.5 h-3.5" /> {bid.status}
                             </span>
+                          </td>
+                          <td className="px-6 py-4 text-right">
+                            <button
+                              type="button"
+                              onClick={() => handleWithdrawBid(bid.bidId)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> Withdraw
+                            </button>
                           </td>
                         </tr>
                       ))}

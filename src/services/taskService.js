@@ -134,3 +134,22 @@ export async function submitBidForTask(task, bidInput) {
 
   return { updatedTasks, newBid };
 }
+
+export function withdrawBid(bidId) {
+  const existingBids = getLocalBids();
+  const target = existingBids.find((b) => b.bidId === bidId);
+  const updatedBids = existingBids.filter((b) => b.bidId !== bidId);
+  saveLocalBids(updatedBids);
+
+  let updatedTasks = getLocalTasks();
+  if (target?.taskId) {
+    updatedTasks = updatedTasks.map((t) =>
+      String(t.id) === String(target.taskId)
+        ? { ...t, bids: Math.max(0, (t.bids || 1) - 1) }
+        : t
+    );
+    saveLocalTasks(updatedTasks);
+  }
+
+  return { updatedBids, updatedTasks };
+}
