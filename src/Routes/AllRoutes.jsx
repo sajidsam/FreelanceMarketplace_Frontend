@@ -4,6 +4,7 @@ import Home from '../Pages/Home';
 import AddTask from '../Pages/AddTask';
 import BrowseTask from '../Pages/BrowseTask';
 import MyTask from '../Pages/MyTask';
+import TaskDetails from '../Pages/TaskDetails';
 import HomeLayout from '../Layout/HomeLayout';
 import SignIn from '../Pages/SignIn';
 import NotFound from '../Pages/NotFound';
@@ -15,6 +16,7 @@ const AllRoutes = () => {
                 <Route index element={<Home />} />
                 <Route path='/add-task' element={<AddTask />} />
                 <Route path='/browse-tasks' element={<BrowseTask />} />
+                <Route path='/tasks/:id' element={<TaskDetails />} />
                 <Route path='/my-tasks' element={<MyTask />} />
             </Route>
             <Route path='/sign-up' element={<SignIn />} />

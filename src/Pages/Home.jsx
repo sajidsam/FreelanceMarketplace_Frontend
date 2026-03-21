@@ -254,7 +254,7 @@ const Home = () => {
                       <span>{task.bids || 0} proposals</span>
                     </div>
                     <Link
-                      to="/browse-tasks"
+                      to={`/tasks/${task.id}`}
                       className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all active:scale-95"
                     >
                       View

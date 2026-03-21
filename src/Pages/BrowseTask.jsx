@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { Search, Filter, Calendar, Users, DollarSign, Briefcase, Send, X, Star, CheckCircle, RotateCcw, ArrowUpDown } from 'lucide-react';
 import { CATEGORY_LABELS } from '../data/defaultTasks';
 import { fetchAllTasks, getLocalTasks, submitBidForTask } from '../services/taskService';
@@ -297,6 +297,12 @@ const BrowseTask = () => {
                       </div>
 
                       <div className="flex items-center gap-2">
+                        <Link
+                          to={`/tasks/${task.id}`}
+                          className="px-3 py-2 rounded-xl border border-slate-200 hover:border-emerald-500/40 text-slate-700 hover:text-emerald-600 font-semibold text-xs transition"
+                        >
+                          Details
+                        </Link>
                         <button
                           onClick={() => handleOpenBidModal(task)}
                           className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition duration-200 flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
