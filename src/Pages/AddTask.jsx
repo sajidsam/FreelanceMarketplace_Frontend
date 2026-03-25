@@ -1,11 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, Calendar, DollarSign, ListTodo, Layers, Eye, Send, CheckCircle, HelpCircle } from 'lucide-react';
+import { Sparkles, Calendar, DollarSign, Layers, Eye, Send, CheckCircle, HelpCircle, AlertCircle } from 'lucide-react';
+import { CATEGORY_LABELS } from '../data/defaultTasks';
+import { createTask } from '../services/taskService';
+
+const getStoredUser = () => {
+  try {
+    const raw = localStorage.getItem('kajkori_user');
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
 
 const AddTask = () => {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-  
+  const [user] = useState(getStoredUser);
+
   // Form states
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("dev");
@@ -13,71 +24,56 @@ const AddTask = () => {
   const [minBudget, setMinBudget] = useState("");
   const [maxBudget, setMaxBudget] = useState("");
   const [duration, setDuration] = useState("1 week");
+  const [deadline, setDeadline] = useState("");
   const [skillsText, setSkillsText] = useState("");
-  
+  const [formError, setFormError] = useState("");
+
   // UX states
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
 
-  useEffect(() => {
-    const storedUser = localStorage.getItem("kajkori_user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-  }, []);
-
-  const categoryLabels = {
-    dev: "Software & Dev",
-    design: "UI/UX & Design",
-    marketing: "Digital Marketing",
-    data: "Data & Analytics"
-  };
-
-  const handlePostTask = (e) => {
+  const handlePostTask = async (e) => {
     e.preventDefault();
+    setFormError("");
     if (!title.trim() || !description.trim() || !minBudget || !maxBudget) return;
+
+    if (Number(maxBudget) < Number(minBudget)) {
+      setFormError("Max budget must be greater than or equal to min budget.");
+      return;
+    }
 
     setIsSubmitting(true);
 
-    // Simulate database post delay
+    const skillsArray = skillsText
+      ? skillsText.split(',').map((s) => s.trim()).filter((s) => s.length > 0)
+      : ['General', 'Freelance'];
+
+    await createTask({
+      title: title.trim(),
+      category,
+      description: description.trim(),
+      budget: `$${minBudget} - $${maxBudget}`,
+      duration,
+      deadline: deadline || null,
+      client: user ? user.name : 'Anonymous Client',
+      buyer_email: user ? user.email : null,
+      clientRating: 5.0,
+      skills: skillsArray,
+    });
+
+    setIsSubmitting(false);
+    setShowSuccess(true);
+
+    setTitle("");
+    setDescription("");
+    setMinBudget("");
+    setMaxBudget("");
+    setDeadline("");
+    setSkillsText("");
+
     setTimeout(() => {
-      const skillsArray = skillsText
-        ? skillsText.split(',').map(s => s.trim()).filter(s => s.length > 0)
-        : ['General', 'Freelance'];
-
-      const newTask = {
-        id: 'task_' + Date.now(),
-        title: title.trim(),
-        category: category,
-        description: description.trim(),
-        budget: `$${minBudget} - $${maxBudget}`,
-        duration: duration,
-        client: user ? user.name : 'Anonymous Client',
-        clientRating: 5.0,
-        skills: skillsArray,
-        bids: 0,
-        createdAt: new Date().toISOString()
-      };
-
-      // Save to localStorage
-      const existingTasks = JSON.parse(localStorage.getItem('kajkori_tasks') || '[]');
-      localStorage.setItem('kajkori_tasks', JSON.stringify([newTask, ...existingTasks]));
-
-      setIsSubmitting(false);
-      setShowSuccess(true);
-
-      // Reset form
-      setTitle("");
-      setDescription("");
-      setMinBudget("");
-      setMaxBudget("");
-      setSkillsText("");
-      
-      // Redirect after a short delay
-      setTimeout(() => {
-        navigate('/browse-tasks');
-      }, 2000);
-    }, 1500);
+      navigate('/browse-tasks');
+    }, 1800);
   };
 
   return (
@@ -119,6 +115,12 @@ const AddTask = () => {
             
             {/* Form Section */}
             <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/60 p-6 md:p-8 shadow-xl shadow-slate-100/50">
+              {formError && (
+                <div className="mb-5 flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-semibold text-red-700">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
+                  <span>{formError}</span>
+                </div>
+              )}
               <form onSubmit={handlePostTask} className="space-y-6">
                 
                 {/* Task Title */}
@@ -217,6 +219,20 @@ const AddTask = () => {
                   </div>
                 </div>
 
+                {/* Deadline date */}
+                <div>
+                  <label htmlFor="deadline" className="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">
+                    Target Deadline (Optional)
+                  </label>
+                  <input
+                    type="date"
+                    id="deadline"
+                    value={deadline}
+                    onChange={(e) => setDeadline(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-sm font-medium"
+                  />
+                </div>
+
                 {/* Skills needed */}
                 <div>
                   <div className="flex justify-between items-center mb-2">
@@ -255,7 +271,7 @@ const AddTask = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-650 text-white font-bold text-sm transition-all shadow-lg shadow-emerald-100 hover:shadow-emerald-200 cursor-pointer flex items-center justify-center gap-2 active:scale-98"
+                  className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-700/60 text-white font-bold text-sm transition-all shadow-lg shadow-emerald-100 hover:shadow-emerald-200 cursor-pointer flex items-center justify-center gap-2 active:scale-[0.98]"
                 >
                   {isSubmitting ? (
                     "Broadcasting Task..."
@@ -283,7 +299,7 @@ const AddTask = () => {
                 
                 <div className="flex justify-between items-start gap-4 mb-4">
                   <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
-                    {categoryLabels[category]}
+                    {CATEGORY_LABELS[category]}
                   </span>
                   <div className="text-[11px] text-slate-400 font-semibold">
                     Posted by <span className="text-slate-700 font-bold">{user ? user.name : 'You'}</span>
