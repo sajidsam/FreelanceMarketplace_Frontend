@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Briefcase, User, LogOut, Menu, X, PlusCircle, Search, Compass, FolderKanban, Sun, Moon } from "lucide-react";
+import { Briefcase, LogOut, Menu, X, PlusCircle, Search, Compass, FolderKanban, Sun, Moon } from "lucide-react";
 
 const Navbar = () => {
   const [user, setUser] = useState(null);
@@ -59,7 +59,7 @@ const Navbar = () => {
     return `relative py-2 text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
       isActive
         ? "text-emerald-600 font-semibold"
-        : "text-slate-600 dark:text-slate-350 hover:text-emerald-600 dark:hover:text-emerald-400 hover:translate-y-[-1px]"
+        : "text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:translate-y-[-1px]"
     }`;
   };
 
@@ -135,7 +135,7 @@ const Navbar = () => {
               {/* Theme Toggle Button */}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-xl text-slate-650 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 aria-label="Toggle Theme"
               >
                 {theme === "light" ? (
@@ -149,9 +149,9 @@ const Navbar = () => {
                 <div className="relative">
                   <button
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="flex items-center gap-2 p-1.5 pr-3 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition duration-200 border border-slate-200/50 dark:border-slate-700/50"
+                    className="flex items-center gap-2 p-1.5 pr-3 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition duration-200 border border-slate-200/50 dark:border-slate-700/50 cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-450 flex items-center justify-center font-bold text-sm">
+                    <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
                       {user.name ? user.name[0].toUpperCase() : "U"}
                     </div>
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-200 max-w-[100px] truncate">
@@ -169,14 +169,14 @@ const Navbar = () => {
                       <Link
                         to="/my-tasks"
                         onClick={() => setIsDropdownOpen(false)}
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-650 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
                       >
                         <FolderKanban className="w-4 h-4" />
                         My Workspace
                       </Link>
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-650 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition text-left cursor-pointer"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition text-left cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         Sign Out
@@ -208,7 +208,7 @@ const Navbar = () => {
             {/* Theme Toggle Button Mobile */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               aria-label="Toggle Theme Mobile"
             >
               {theme === "light" ? (
@@ -235,12 +235,12 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-6 space-y-3">
+        <div className="md:hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-6 space-y-3">
           <div className="space-y-1">
             <NavLink
               to="/"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600"
             >
               <Compass className="w-5 h-5 text-slate-400" />
               Explore Home
@@ -248,7 +248,7 @@ const Navbar = () => {
             <NavLink
               to="/add-task"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600"
             >
               <PlusCircle className="w-5 h-5 text-slate-400" />
               Post a Task
@@ -256,7 +256,7 @@ const Navbar = () => {
             <NavLink
               to="/browse-tasks"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600"
             >
               <Search className="w-5 h-5 text-slate-400" />
               Browse Tasks
@@ -264,23 +264,23 @@ const Navbar = () => {
             <NavLink
               to="/my-tasks"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-emerald-600"
             >
               <FolderKanban className="w-5 h-5 text-slate-400" />
               My Workspace
             </NavLink>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex flex-col gap-2">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
             {user ? (
               <>
                 <div className="px-3 py-2">
                   <p className="text-xs text-slate-400">Signed in as</p>
-                  <p className="text-sm font-semibold text-slate-700 truncate">{user.email}</p>
+                  <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">{user.email}</p>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-red-600 hover:bg-red-50"
+                  className="flex w-full items-center gap-2 px-3 py-2.5 rounded-lg text-base font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
                 >
                   <LogOut className="w-5 h-5" />
                   Sign Out
@@ -291,7 +291,7 @@ const Navbar = () => {
                 <Link
                   to="/sign-up"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-200 text-base font-medium text-slate-700 hover:bg-slate-50"
+                  className="flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Sign In
                 </Link>
