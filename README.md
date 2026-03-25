@@ -1,6 +1,6 @@
 # KajKori - Freelance Marketplace
 
-A modern, responsive **Freelance Marketplace** web application built with **React**, **Tailwind CSS**, and **React Router**. This platform allows users to browse, add, and manage freelance tasks in a clean and interactive interface.
+A modern, responsive **Freelance Marketplace** web application built with **React**, **Tailwind CSS**, **React Router**, and **Firebase Authentication**. This platform allows clients to post projects and freelancers to browse, filter, and bid on tasks in an interactive workspace.
 
 **Live Demo:** [Click here](https://freelance-marketplace-frontend-lemon.vercel.app/)
 
@@ -8,21 +8,22 @@ A modern, responsive **Freelance Marketplace** web application built with **Reac
 
 ## Features
 
-* **Home Page** – Welcomes users with branding and main navigation.
-* **Add Task** – Users can add new freelance tasks.
-* **Browse Tasks** – Explore available tasks posted by others.
-* **My Tasks** – Manage tasks created by the logged-in user.
-* **Responsive Navbar** – Navigation works across devices.
-* **Reusable Layout** – Navbar and Footer appear consistently across pages.
-* **Interactive UI** – Smooth hover effects and active link highlighting using `NavLink`.
+* **Home Page** – Hero search, trending task carousel, service categories, featured tasks by deadline, and testimonials.
+* **Add Task** – Interactive task creation studio with live preview card, deadline selection, and budget range validation.
+* **Browse Tasks** – Keyword search, category filter, max-budget slider, sorting (`Newest`, `Budget`, `Most Proposals`), and quick bid modal.
+* **Task Details (`/tasks/:id`)** – Dedicated task overview page with client rating, required skills, and proposal submission form.
+* **My Workspace (`/my-tasks`)** – Dual Freelancer & Client dashboard for tracking submitted bids, hiring applicants, and marking tasks completed.
+* **Authentication (`/sign-in`, `/sign-up`)** – Email/password and Google sign-in via Firebase Auth with local session persistence.
+* **Dark & Light Mode** – Persistent theme toggle in the responsive navigation bar.
 
 ---
 
 ## Tech Stack
 
-* **Frontend:** React, React Router v6
-* **Styling:** Tailwind CSS
-* **Icons:** react-icons
+* **Frontend:** React 19, React Router v7, Zustand
+* **Styling:** Tailwind CSS v4
+* **Icons:** Lucide React, React Icons, FontAwesome
+* **Auth & HTTP:** Firebase Authentication, Axios
 * **Deployment:** Vercel
 
 ---
@@ -32,16 +33,30 @@ A modern, responsive **Freelance Marketplace** web application built with **Reac
 ```
 src/
 ├── Components/
-│   ├── Navbar.jsx
+│   ├── Header.jsx
 │   ├── Footer.jsx
-│   └── ...
+│   └── Carousel.jsx
 ├── Pages/
 │   ├── Home.jsx
 │   ├── AddTask.jsx
-│   ├── BrowseTasks.jsx
-│   └── MyTasks.jsx
+│   ├── BrowseTask.jsx
+│   ├── TaskDetails.jsx
+│   ├── MyTask.jsx
+│   ├── SignIn.jsx
+│   └── NotFound.jsx
+├── Providers/
+│   ├── AuthContext.js
+│   └── AuthProvider.jsx
+├── services/
+│   └── taskService.js
+├── store/
+│   └── useAuthStore.js
+├── data/
+│   └── defaultTasks.js
+├── config/
+│   └── firebase.config.js
 ├── Layout/
-│   └── Layout.jsx
+│   └── HomeLayout.jsx
 ├── Routes/
 │   └── AllRoutes.jsx
 ├── App.jsx
@@ -55,8 +70,8 @@ src/
 1. Clone the repository:
 
    ```bash
-   git clone <your-repo-url>
-   cd freelance-marketplace
+   git clone https://github.com/sajidsam/FreelanceMarketplace_Frontend.git
+   cd FreelanceMarketplace_Frontend
    ```
 
 2. Install dependencies:
@@ -65,31 +80,34 @@ src/
    npm install
    ```
 
-3. Run the development server:
+3. Configure environment variables in `.env`:
+
+   ```env
+   VITE_API_URL=http://localhost:5000
+   VITE_FIREBASE_API_KEY=your_api_key
+   VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+   VITE_FIREBASE_PROJECT_ID=your_project_id
+   VITE_STORAGE_BUCKET=your_storage_bucket
+   VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+   VITE_FIREBASE_APP_ID=your_app_id
+   VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
+   ```
+
+4. Run the development server:
 
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:5173](http://localhost:5173) to view in your browser.
+5. Open [http://localhost:5173](http://localhost:5173) to view in your browser.
 
 ---
 
 ## Deployment
 
-This project is deployed on **Vercel**. Changes pushed to the main branch automatically update the live site.
+This project is deployed on **Vercel**. Changes pushed to the `main` branch automatically update the live site.
 
 **Live Link:** [https://freelance-marketplace-frontend-lemon.vercel.app/](https://freelance-marketplace-frontend-lemon.vercel.app/)
-
----
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes (`git commit -m 'Add some feature'`)
-4. Push to the branch (`git push origin feature/your-feature`)
-5. Open a Pull Request
 
 ---
 
