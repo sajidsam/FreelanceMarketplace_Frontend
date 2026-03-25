@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { FolderKanban, CheckCircle2, AlertCircle, Clock, Star, ArrowUpRight, DollarSign, Users, Award, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { FolderKanban, CheckCircle2, Clock, Star, DollarSign, Users, Award, X } from 'lucide-react';
+import { getLocalTasks, saveLocalTasks, getLocalBids } from '../services/taskService';
 
 const MyTask = () => {
-  const navigate = useNavigate();
   const [user, setUser] = useState(null);
-  
+
   // Dashboard state
   const [activeTab, setActiveTab] = useState('freelancer'); // 'freelancer' or 'client'
   const [myBids, setMyBids] = useState([]);
   const [myTasks, setMyTasks] = useState([]);
+  const [statusNotice, setStatusNotice] = useState("");
+  const [confirmCancelId, setConfirmCancelId] = useState(null);
 
   // Load state from localStorage
   useEffect(() => {
@@ -21,13 +23,8 @@ const MyTask = () => {
         setUser(null);
       }
 
-      // Load client postings
-      const storedTasks = JSON.parse(localStorage.getItem('kajkori_tasks') || '[]');
-      setMyTasks(storedTasks);
-
-      // Load freelancer bids
-      const storedBids = JSON.parse(localStorage.getItem('kajkori_my_bids') || '[]');
-      setMyBids(storedBids);
+      setMyTasks(getLocalTasks());
+      setMyBids(getLocalBids());
     };
 
     checkState();
@@ -35,30 +32,44 @@ const MyTask = () => {
     return () => window.removeEventListener("auth-change", checkState);
   }, []);
 
+  const showNotice = (msg) => {
+    setStatusNotice(msg);
+    setTimeout(() => setStatusNotice(""), 4000);
+  };
+
   // Accept a bid action (Client view)
   const handleHireFreelancer = (taskId, bidderName) => {
-    alert(`Successfully hired ${bidderName} for your project! Status updated to 'Working'.`);
-    
-    // Update local task state/localStorage
-    const storedTasks = JSON.parse(localStorage.getItem('kajkori_tasks') || '[]');
-    const updated = storedTasks.map(t => {
+    const storedTasks = getLocalTasks();
+    const updated = storedTasks.map((t) => {
       if (t.id === taskId) {
         return { ...t, status: 'In Progress', hiredFreelancer: bidderName };
       }
       return t;
     });
-    localStorage.setItem('kajkori_tasks', JSON.stringify(updated));
+    saveLocalTasks(updated);
     setMyTasks(updated);
+    showNotice(`Hired ${bidderName}! Task status updated to 'In Progress'.`);
+  };
+
+  // Mark task completed (Client view)
+  const handleCompleteTask = (taskId) => {
+    const storedTasks = getLocalTasks();
+    const updated = storedTasks.map((t) =>
+      t.id === taskId ? { ...t, status: 'Completed' } : t
+    );
+    saveLocalTasks(updated);
+    setMyTasks(updated);
+    showNotice("Task marked as Completed.");
   };
 
   // Reject/Decline task action (Client view)
   const handleCancelTask = (taskId) => {
-    if (confirm("Are you sure you want to cancel and delete this task listing?")) {
-      const storedTasks = JSON.parse(localStorage.getItem('kajkori_tasks') || '[]');
-      const filtered = storedTasks.filter(t => t.id !== taskId);
-      localStorage.setItem('kajkori_tasks', JSON.stringify(filtered));
-      setMyTasks(filtered);
-    }
+    const storedTasks = getLocalTasks();
+    const filtered = storedTasks.filter((t) => t.id !== taskId);
+    saveLocalTasks(filtered);
+    setMyTasks(filtered);
+    setConfirmCancelId(null);
+    showNotice("Task listing removed.");
   };
 
   // Mock bidders for Client postings
@@ -75,7 +86,24 @@ const MyTask = () => {
       <div className="absolute bottom-[20%] left-[-10%] w-[35%] h-[35%] rounded-full bg-indigo-400/5 blur-3xl -z-10 animate-glow" />
 
       <div className="max-w-6xl mx-auto">
-        
+
+        {statusNotice && (
+          <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 shadow-sm">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>{statusNotice}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStatusNotice("")}
+              className="text-emerald-600 hover:text-emerald-800 cursor-pointer"
+              aria-label="Dismiss notification"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
         {/* Profile Card Header */}
         <div className="bg-white rounded-3xl border border-slate-200/60 p-6 md:p-8 shadow-xl shadow-slate-100/50 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500" />
@@ -271,7 +299,7 @@ const MyTask = () => {
               <h2 className="text-base font-bold text-slate-900">My Job Directory Postings</h2>
               <Link
                 to="/add-task"
-                className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-slate-350 bg-white text-slate-700 font-semibold text-xs flex items-center gap-1 transition"
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-slate-700 font-semibold text-xs flex items-center gap-1 transition"
               >
                 Post another task
               </Link>
@@ -297,22 +325,52 @@ const MyTask = () => {
                   <div key={task.id} className="bg-white rounded-2xl border border-slate-200/60 p-6 shadow-sm">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-100 mb-4">
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-lg font-bold text-slate-900">{task.title}</h3>
                           <span className="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">
                             {task.category}
                           </span>
+                          {task.status && (
+                            <span className="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
+                              {task.status}{task.hiredFreelancer ? ` · ${task.hiredFreelancer}` : ''}
+                            </span>
+                          )}
                         </div>
                         <p className="text-xs text-slate-400 mt-1">Budget: <span className="text-emerald-600 font-bold">{task.budget}</span> | Duration: <span className="font-bold text-slate-600">{task.duration}</span></p>
                       </div>
                       
-                      <div className="flex gap-2">
-                        <button
-                          onClick={() => handleCancelTask(task.id)}
-                          className="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition cursor-pointer"
-                        >
-                          Cancel Listing
-                        </button>
+                      <div className="flex flex-wrap gap-2">
+                        {task.status === 'In Progress' && (
+                          <button
+                            onClick={() => handleCompleteTask(task.id)}
+                            className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition cursor-pointer"
+                          >
+                            Mark Completed
+                          </button>
+                        )}
+                        {confirmCancelId === task.id ? (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              onClick={() => handleCancelTask(task.id)}
+                              className="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition cursor-pointer"
+                            >
+                              Confirm Delete
+                            </button>
+                            <button
+                              onClick={() => setConfirmCancelId(null)}
+                              className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                            >
+                              Keep
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => setConfirmCancelId(task.id)}
+                            className="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition cursor-pointer"
+                          >
+                            Cancel Listing
+                          </button>
+                        )}
                       </div>
                     </div>
 
