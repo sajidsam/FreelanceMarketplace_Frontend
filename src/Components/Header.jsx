@@ -24,6 +24,18 @@ const Navbar = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
 
+  useEffect(() => {
+    if (!isDropdownOpen && !isMobileMenuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsDropdownOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isDropdownOpen, isMobileMenuOpen]);
+
   const handleLogout = () => {
     localStorage.removeItem("kajkori_user");
     setIsDropdownOpen(false);

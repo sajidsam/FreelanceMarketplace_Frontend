@@ -32,6 +32,15 @@ const BrowseTask = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!selectedTask) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedTask(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedTask]);
+
   const handleResetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
