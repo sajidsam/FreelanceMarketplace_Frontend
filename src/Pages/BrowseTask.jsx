@@ -183,19 +183,28 @@ const BrowseTask = () => {
               <div className="mb-6">
                 <label className="block text-[11px] font-bold text-slate-400 uppercase mb-2">Category</label>
                 <div className="flex flex-col gap-1.5">
-                  {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
-                    <button
-                      key={key}
-                      onClick={() => setSelectedCategory(key)}
-                      className={`text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                        selectedCategory === key
-                          ? 'bg-emerald-50 text-emerald-700 border-l-2 border-emerald-600 pl-4'
-                          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                  {Object.entries(CATEGORY_LABELS).map(([key, label]) => {
+                    const count =
+                      key === 'all'
+                        ? tasks.length
+                        : tasks.filter((t) => t.category === key).length;
+                    return (
+                      <button
+                        key={key}
+                        onClick={() => setSelectedCategory(key)}
+                        className={`flex items-center justify-between text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                          selectedCategory === key
+                            ? 'bg-emerald-50 text-emerald-700 border-l-2 border-emerald-600 pl-4'
+                            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
+                        }`}
+                      >
+                        <span>{label}</span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold">
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
