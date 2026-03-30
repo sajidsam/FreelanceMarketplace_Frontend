@@ -12,7 +12,8 @@ A modern, responsive **Freelance Marketplace** web application built with **Reac
 * **Add Task** – Interactive task creation studio with live preview card, deadline selection, and budget range validation.
 * **Browse Tasks** – Keyword search, category filter, max-budget slider, sorting (`Newest`, `Budget`, `Most Proposals`), and quick bid modal.
 * **Task Details (`/tasks/:id`)** – Dedicated task overview page with client rating, required skills, and proposal submission form.
-* **My Workspace (`/my-tasks`)** – Dual Freelancer & Client dashboard for tracking submitted bids, hiring applicants, and marking tasks completed.
+* **My Workspace (`/my-tasks`)** – Dual Freelancer & Client dashboard for tracking/withdrawing submitted bids, editing posted tasks, hiring applicants, and marking tasks completed.
+* **Profile Settings (`/profile`)** – Protected route (`PrivateRoute`) for viewing workspace metrics and updating display name & headline.
 * **Authentication (`/sign-in`, `/sign-up`)** – Email/password and Google sign-in via Firebase Auth with local session persistence.
 * **Dark & Light Mode** – Persistent theme toggle in the responsive navigation bar.
 
@@ -35,22 +36,32 @@ src/
 ├── Components/
 │   ├── Header.jsx
 │   ├── Footer.jsx
-│   └── Carousel.jsx
+│   ├── Carousel.jsx
+│   ├── PrivateRoute.jsx
+│   ├── LoadingSpinner.jsx
+│   ├── BackToTopButton.jsx
+│   ├── ScrollToTop.jsx
+│   └── RouteTitle.jsx
 ├── Pages/
 │   ├── Home.jsx
 │   ├── AddTask.jsx
 │   ├── BrowseTask.jsx
 │   ├── TaskDetails.jsx
 │   ├── MyTask.jsx
+│   ├── Profile.jsx
 │   ├── SignIn.jsx
 │   └── NotFound.jsx
 ├── Providers/
 │   ├── AuthContext.js
 │   └── AuthProvider.jsx
+├── hooks/
+│   └── useAuthUser.js
 ├── services/
 │   └── taskService.js
 ├── store/
 │   └── useAuthStore.js
+├── utils/
+│   └── formatters.js
 ├── data/
 │   └── defaultTasks.js
 ├── config/
